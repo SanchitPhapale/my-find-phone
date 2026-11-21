@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="login">
+<div id="shell"></div>
+<main id="main" class="container">
+<form id="login-form" class="card form-narrow" novalidate>
+  <h1>Sign in</h1>
+  <div class="field"><label for="identifier">Username, email or phone number</label><input id="identifier" name="identifier" autocomplete="username" required></div>
+  <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+  <button class="btn btn-primary btn-big w-full" type="submit">Sign in</button>
+  <p class="muted mt-1">New here? <a href="register.html">Create an account</a></p>
+  <details>
+    <summary class="muted">Server address</summary>
+    <div class="field"><label for="server-url">API server URL</label><input id="server-url" type="url" placeholder="Leave empty to use this site's own server"><div class="hint">Only needed if the website and the API are hosted separately.</div></div>
+    <button class="btn" id="save-server" type="button">Save server address</button>
+  </details>
+</form>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

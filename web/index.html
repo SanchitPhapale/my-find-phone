@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your phone - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="index">
+<div id="shell"></div>
+<main id="main" class="container">
+<section class="hero">
+  <div>
+    <h1>Find your own phone, online or by Bluetooth.</h1>
+    <p class="lead">My Find Phone is a personal phone-recovery system. With internet, you can ring your phone and see where it last reported itself. Without internet, a second phone can follow its Bluetooth signal until you are standing next to it.</p>
+    <div class="row"><a class="btn btn-primary btn-big" href="register.html">Create an account</a><a class="btn btn-big" href="login.html">Sign in</a></div>
+  </div>
+  <div class="hero-art" id="hero-art"></div>
+</section>
+<section class="section">
+  <h2>Two ways to find a phone</h2>
+  <div class="grid cols-2">
+    <article class="card"><h3>Online</h3><p>Sign in from any browser or from another phone. Send Ring or Vibrate, turn on Lost Mode and see the last location the phone reported. Every command shows exactly how far it got: queued, delivered, acknowledged, executed, failed or expired.</p><p class="muted">Needs the lost phone to have an internet connection and the app running.</p></article>
+    <article class="card"><h3>Nearby, no internet</h3><p>The Android app on your second phone listens for the lost phone's Bluetooth Low Energy signal and turns the signal strength into a proximity readout with faster beeps as you get closer. No server is involved.</p><p class="muted">Needs both phones within Bluetooth range, and the lost phone's app set to be findable beforehand.</p></article>
+  </div>
+</section>
+<section class="section">
+  <h2>What it honestly cannot do</h2>
+  <div class="note warn stack">
+    <p>Bluetooth signal strength is an approximate indicator. It does not give an exact distance or a direction, and walls, bodies and phone orientation change it.</p>
+    <p>A phone that is switched off or out of battery cannot receive commands. Android may limit background apps; the app uses a visible foreground service to stay reachable.</p>
+    <p>This is not AirTag-level precision. See <a href="help.html#limits">all limitations</a>.</p>
+  </div>
+</section>
+<section class="section">
+  <h2>How you use it</h2>
+  <ol class="steps">
+    <li>Create an account on this website.</li>
+    <li>Install the Android app on the phone you want to protect, sign in and register the phone. Turn on "Make this phone findable".</li>
+    <li>If the phone goes missing, sign in here to ring it, see its last location or turn on Lost Mode - or use the app on another phone to follow the Bluetooth signal.</li>
+  </ol>
+</section>
+</main>
+<footer class="footer">My Find Phone - a personal learning project. Not a security-audited product.</footer>
+<script src="config.js"></script>
+<script type="module" src="js/pages/index.js"></script>
+</body>
+</html>

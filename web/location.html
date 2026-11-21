@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="location">
+<div id="shell"></div>
+<main id="main" class="container">
+<div class="page-head"><div><h1>Location</h1><p class="muted">Where the phone last reported itself - and live tracking while you look for it.</p></div><div id="device-slot"></div></div>
+<div class="grid cols-2">
+  <section class="card" aria-labelledby="pos-h"><h2 id="pos-h">Position</h2><div id="current"><div class="loading">Loading...</div></div></section>
+  <section class="card" aria-labelledby="trk-h">
+    <h2 id="trk-h">Live tracking</h2>
+    <p class="muted">Asks the phone to send its position every few seconds for a limited time. The phone must be online with the app's "findable" service running and location permission granted.</p>
+    <div id="tracking-status" class="note" aria-live="polite">Loading...</div>
+    <div class="row mt-1">
+      <button class="btn btn-primary" id="trk-5" type="button">Track for 5 min</button>
+      <button class="btn" id="trk-15" type="button">15 min</button>
+      <button class="btn" id="trk-30" type="button">30 min</button>
+      <button class="btn btn-danger" id="trk-stop" type="button">Stop tracking</button>
+    </div>
+  </section>
+</div>
+<div id="map" class="mt-1" aria-label="Map" hidden></div>
+<p id="map-link" class="muted"></p>
+<h2 class="mt-15">Location history</h2>
+<div id="history"></div>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/pages/location.js"></script>
+</body>
+</html>

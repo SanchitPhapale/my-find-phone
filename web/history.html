@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="history">
+<div id="shell"></div>
+<main id="main" class="container">
+<div class="page-head"><div><h1>Activity</h1><p class="muted">Sign-ins, commands and changes on your account (kept 180 days).</p></div><div><label class="sr-only" for="filter">Filter by phone</label><select id="filter"><option value="">All phones</option></select></div></div>
+<div class="table-wrap"><table><thead><tr><th>When</th><th>Event</th><th>Details</th><th>Phone</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="empty" class="empty" hidden>No activity yet.</div>
+<p><button class="btn" id="more" type="button" hidden>Load older events</button></p>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/pages/history.js"></script>
+</body>
+</html>

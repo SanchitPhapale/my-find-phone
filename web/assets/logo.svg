@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="My Find Phone">
+  <rect width="64" height="64" rx="14" fill="#0b1424"/>
+  <g fill="none" stroke="#34f5a3" stroke-width="3" stroke-linecap="round">
+    <circle cx="32" cy="32" r="8" stroke="#22d3ee"/>
+    <path d="M18 32a14 14 0 0 1 14-14" opacity=".9"/>
+    <path d="M46 32a14 14 0 0 1-14 14" opacity=".9"/>
+    <path d="M10 32a22 22 0 0 1 22-22" opacity=".55"/>
+    <path d="M54 32a22 22 0 0 1-22 22" opacity=".55"/>
+  </g>
+  <circle cx="32" cy="32" r="3" fill="#34f5a3"/>
+</svg>

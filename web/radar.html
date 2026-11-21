@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="radar">
+<div id="shell"></div>
+<main id="main" class="container">
+<div class="page-head"><div><h1>Radar</h1><p class="muted">Where your phone really is, from its own GPS reports. Nothing on this screen is simulated.</p></div><div id="device-slot"></div></div>
+<div class="status-strip" id="status-strip" aria-live="polite"></div>
+<div class="grid cols-2 radar-layout">
+  <section class="card radar-card" aria-labelledby="rd-h">
+    <h2 id="rd-h" class="sr-only">Radar display</h2>
+    <div id="radar" class="radar" role="img" aria-label="Radar showing the position of your phone"></div>
+    <p id="radar-note" class="muted"></p>
+  </section>
+  <section class="stack">
+    <div class="card"><h2>Target phone</h2><div id="target-info"><div class="loading">Loading...</div></div></div>
+    <div class="card"><h2>Distance and direction</h2><div id="direction-info"></div>
+      <div class="row mt-1"><button class="btn" id="viewer-toggle" type="button">Use my location on this device</button></div>
+      <p class="muted mt-06">Your browser asks for permission. Your position stays in this page and is not sent anywhere.</p></div>
+    <div class="card"><h2>Nearby Bluetooth</h2><div id="ble-info"></div></div>
+    <div class="card"><h2>Actions</h2><div class="row"><button class="btn btn-primary" id="rd-track" type="button">Track live (5 min)</button><a class="btn" id="rd-find" href="find.html">Ring / Find</a><a class="btn" href="location.html">Map and history</a></div><p id="rd-msg" class="muted mt-06" aria-live="polite"></p></div>
+  </section>
+</div>
+<div class="note mt-1"><strong>How to read it.</strong> The <em>green dots</em> are the phone's real recorded positions (older = fainter). The <em>bright marker</em> is its latest report. The sweeping line is only a visual effect. Distance and direction appear only when your own location is known and both GPS errors are small enough to trust. <strong>GPS</strong> and <strong>Bluetooth</strong> are separate sources: a website cannot scan Bluetooth itself, so Bluetooth shows up here only when one of your Android phones is scanning and relays what it measured.</div>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/pages/radar.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "my-find-phone-server",
+  "version": "1.0.0",
+  "description": "API server for My Find Phone (Express + MongoDB + Socket.IO)",
+  "private": true,
+  "main": "server.js",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node scripts/run-tests.js unit",
+    "test:integration": "node scripts/run-tests.js integration",
+    "check": "node scripts/check-syntax.js",
+    "vapid": "node scripts/generate-vapid.js",
+    "live-check": "node scripts/live-check.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.8.0",
+    "socket.io": "^4.8.1",
+    "web-push": "^3.6.7"
+  }
+}

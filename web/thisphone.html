@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This phone - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="thisphone">
+<div id="shell"></div>
+<main id="main" class="container">
+<div class="page-head"><div><h1>This phone</h1><p class="muted">Use <strong>this</strong> phone's browser or installed app as the phone you want to find. For more reliable tracking, use the Android app instead.</p></div></div>
+<div class="grid cols-2">
+  <section class="card stack" aria-labelledby="tp-h"><h2 id="tp-h">1. Connect this phone to your account</h2>
+    <div id="tp-status" class="note" aria-live="polite">Checking...</div>
+    <div id="tp-register-box"><div class="field"><label for="tp-name">Name shown on your other devices</label><input id="tp-name" maxlength="60" value="My phone (website)"></div>
+      <button class="btn btn-primary" id="tp-register" type="button">Connect this phone</button></div>
+    <button class="btn btn-danger" id="tp-disconnect" type="button" hidden>Disconnect this phone</button>
+  </section>
+  <section class="card stack" id="tp-controls" aria-labelledby="tp2-h"><h2 id="tp2-h">2. Share its location and answer commands</h2>
+    <div class="row"><button class="btn btn-primary btn-big" id="tp-start" type="button">Start sharing</button><button class="btn" id="tp-stop" type="button" hidden>Stop sharing</button></div>
+    <div class="check field"><input id="tp-wake" type="checkbox"><label for="tp-wake">Keep the screen on (helps it keep reporting)</label></div>
+    <div class="row"><button class="btn" id="tp-ring-enable" type="button">Enable ringing</button><button class="btn" id="tp-ring-test" type="button">Test sound (2 s)</button><button class="btn" id="tp-push" type="button">Notifications for this phone</button></div>
+    <dl class="kv" id="tp-facts"></dl>
+  </section>
+</div>
+<section id="tp-lost" class="note bad mt-1" hidden aria-live="polite"></section>
+<section class="card mt-1"><h2>What is happening (real events only)</h2><ul class="timeline" id="tp-log"></ul></section>
+<section class="note warn mt-1" id="tp-limits"><strong>Honest limits of a website phone.</strong> It can share location and ring <em>only while this page is open and the phone is awake</em>. When the screen turns off or you switch app, Chrome may pause the page and reporting stops. Sound plays at the phone's current volume and cannot override silent or Do Not Disturb; sound needs one tap on <em>Enable ringing</em> after every page load. It cannot use Bluetooth for finding. Battery is shown only if the browser provides it. The <strong>Android app</strong> has none of these limits (it runs a foreground service).</section>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/pages/thisphone.js"></script>
+</body>
+</html>

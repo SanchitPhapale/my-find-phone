@@ -1,0 +1,38 @@
+# Optional Render "Blueprint". Lets you create the backend with one click: Render dashboard > New > Blueprint.
+# You can also create the service by hand - see docs/deployment.md.
+services:
+  - type: web
+    name: my-find-phone-api
+    runtime: node
+    rootDir: server
+    plan: free                # free instances sleep after inactivity and need up to ~1 minute to wake
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false           # you paste it in the Render dashboard; it is never stored in this file
+      - key: JWT_SECRET
+        generateValue: true   # Render generates a strong random secret for you
+      - key: SERVE_WEB
+        value: "true"         # the API also serves the website (same origin, simplest setup)
+      - key: CLIENT_URLS
+        value: ""             # only needed if you host the website on a different origin
+      - key: VAPID_PUBLIC_KEY # notifications (optional): run "npm run vapid" on your laptop, paste the values in the dashboard
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT    # e.g. mailto:you@example.com
+        sync: false
+
+  # OPTIONAL second service: the website as a separate Static Site (instead of SERVE_WEB=true above).
+  # - type: web
+  #   name: my-find-phone-web
+  #   runtime: static
+  #   buildCommand: cd web && node write-config.js
+  #   staticPublishPath: web
+  #   envVars:
+  #     - key: API_BASE_URL
+  #       value: https://my-find-phone-api.onrender.com

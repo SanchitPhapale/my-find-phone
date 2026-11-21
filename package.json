@@ -1,0 +1,16 @@
+{
+  "name": "my-find-phone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Find Phone - monorepo helper scripts (the real packages live in ./server)",
+  "scripts": {
+    "install:server": "npm --prefix server install",
+    "start": "npm --prefix server start",
+    "dev": "npm --prefix server run dev",
+    "test": "npm --prefix server test",
+    "test:integration": "npm --prefix server run test:integration",
+    "check": "npm --prefix server run check && node server/scripts/check-wiring.js && node scripts/check-web.js && node scripts/check-pwa.js",
+    "vapid": "npm --prefix server run vapid",
+    "live-check": "npm --prefix server run live-check --"
+  }
+}

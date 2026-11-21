@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Phone - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="find">
+<div id="shell"></div>
+<main id="main" class="container"><div id="main-content"></div>
+<div class="page-head"><div><h1>Find phone</h1><p class="muted">Ring a phone remotely, or follow its Bluetooth signal with the Android app.</p></div><div id="device-slot"></div></div>
+<div id="device-status" class="stack"></div>
+<div id="controls" class="grid cols-2 mt-1">
+  <section class="card" aria-labelledby="remote-h">
+    <h2 id="remote-h">Remote commands</h2>
+    <p class="muted">Needs the phone to be online with the app running. The list below shows only what has actually happened.</p>
+    <div class="row">
+      <button class="btn btn-primary btn-big" id="btn-ring" type="button">🔔 RING MY PHONE</button>
+      <button class="btn btn-big" id="btn-stop" type="button">STOP RINGING</button>
+      <button class="btn" id="btn-vibrate" type="button">Vibrate</button>
+    </div>
+    <p class="mt-06"><a href="location.html">Locate with GPS / live tracking</a></p>
+    <div id="cmd-panel" aria-live="polite" class="mt-1"></div>
+  </section>
+  <section class="card" aria-labelledby="prox-h">
+    <h2 id="prox-h">Nearby finder</h2>
+    <div class="finder-wrap">
+      <div id="finder-slot"></div>
+      <div class="finder-state" id="finder-state" data-state="NO_SIGNAL" aria-live="polite">NO SIGNAL</div>
+      <div class="readouts">
+        <div class="readout"><b id="ro-rssi">-</b><span>Signal (RSSI)</span></div>
+        <div class="readout"><b id="ro-trend">-</b><span>Signal trend</span></div>
+        <div class="readout"><b id="ro-conn">no Bluetooth source</b><span>Connection</span></div>
+        <div class="readout"><b id="ro-time">-</b><span>Last update</span></div>
+      </div>
+    </div>
+    <p class="note">Real Bluetooth scanning needs the <strong>Android app</strong> - browsers cannot scan for nearby devices reliably. Signal strength is approximate and never an exact distance or direction.</p>
+    <h3 class="mt-1">Alert feedback (this browser)</h3>
+    <div class="row"><button class="btn" id="btn-sound" type="button">Enable sound</button><button class="btn btn-danger" id="btn-stop-alert" type="button">Stop alert</button></div>
+    <div class="grid cols-2 mt-08">
+      <div class="check"><input id="opt-mute" type="checkbox"><label for="opt-mute">Mute</label></div>
+      <div class="check"><input id="opt-vibrate" type="checkbox" checked><label for="opt-vibrate">Vibration</label></div>
+    </div>
+    <div class="field mt-06"><label for="opt-volume">Volume</label><input id="opt-volume" type="range" min="0" max="1" step="0.05" value="0.6"></div>
+    <p class="muted" id="vib-note"></p>
+    <details class="sim mt-1">
+      <summary>Signal simulator (development tool - not real data)</summary>
+      <p class="muted">Feeds made-up signal values into the same smoothing and beep logic so you can hear and see how the finder behaves. Nothing here comes from a phone.</p>
+      <div class="field"><label for="sim-rssi">Simulated signal: <span id="sim-value" class="mono">-70 dBm</span></label><input id="sim-rssi" type="range" min="-100" max="-30" step="1" value="-70"></div>
+      <button class="btn" id="sim-toggle" type="button">Start simulator</button>
+    </details>
+  </section>
+</div>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/pages/find.js"></script>
+</body>
+</html>

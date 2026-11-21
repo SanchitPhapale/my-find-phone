@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="help">
+<div id="shell"></div>
+<main id="main" class="container">
+<div class="page-head"><div><h1>Help</h1><p class="muted">How to connect a phone, find it, and what to expect.</p></div></div>
+
+<section class="card stack" id="workflow"><h2>The complete workflow</h2>
+<ol class="steps">
+<li><strong>Create an account</strong> on this website (laptop or phone).</li>
+<li><strong>On the phone you want to protect:</strong> install the My Find Phone Android app, sign in with the same account, tap <em>Register this phone</em>, grant the permissions (Bluetooth, Location - choose precise, and "Allow all the time" if offered, Notifications), set battery to <em>Unrestricted</em>, then tap <em>Make this phone findable</em>. A permanent notification appears - Android requires it. Check the app's <em>Diagnostics</em> screen is green.</li>
+<li><strong>From your laptop or any other device:</strong> open this website, sign in. The phone shows <em>Online</em> within about a minute.</li>
+<li><strong>Locate with GPS (needs internet on the lost phone):</strong> <a href="location.html">Location</a> shows the last position the phone reported. Press <em>Track</em> for live positions every few seconds. The badge says <em>LIVE</em> only when a fresh position really arrived; otherwise <em>LAST KNOWN</em>.</li>
+<li><strong>Ring it and check it really rang:</strong> <a href="find.html">Find</a> &rarr; <em>Ring my phone</em>. The list shows <em>Accepted, Queued, Delivered, Acknowledged, Executed</em>. Only <strong>Executed</strong> means the phone itself reported that the alarm started. If it stays <em>Queued</em>, nothing reached the phone; after about two minutes it shows <em>Expired</em>.</li>
+<li><strong>Find it nearby with no internet:</strong> on a <em>second Android phone</em> open the app &rarr; <em>Find a phone nearby</em> &rarr; start scanning and walk toward the signal. The lost phone must already have been <em>findable</em> with Bluetooth on.</li>
+<li><strong>Lost for good?</strong> <a href="lost-mode.html">Lost Mode</a> shows your message and number on the phone the next time it connects.</li>
+</ol></section>
+
+<section class="card stack mt-1" id="phone-modes"><h2>Two ways to connect the phone you want to find</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Android app (recommended)</th><th>Website / installed PWA on the phone</th></tr></thead><tbody>
+<tr><td>Register</td><td>In the app: Register this phone</td><td>On the phone: <a href="thisphone.html">This phone</a> &rarr; Connect this phone</td></tr>
+<tr><td>Shares GPS</td><td>Yes, in the background (foreground service)</td><td>Only while the page is open and the phone awake</td></tr>
+<tr><td>Rings</td><td>Yes, loud alarm even on silent (ALARM stream), flashlight</td><td>Only with the page open and "Enable ringing" tapped; plays at the current volume</td></tr>
+<tr><td>Bluetooth finding</td><td>Yes (advertise + scan)</td><td><strong>Not supported</strong></td></tr>
+<tr><td>Battery shown</td><td>Yes</td><td>Only if Chrome provides it</td></tr>
+</tbody></table></div>
+<p>The device you use to <em>find</em> the phone (laptop or any other phone) needs <strong>nothing installed</strong>: just this website. Open <a href="radar.html">Radar</a>, <a href="location.html">Location</a> and <a href="find.html">Find</a>.</p>
+<p><strong>Radar:</strong> green dots are the phone's real recorded positions, the bright marker is its latest report. Distance and direction appear only if you allow location on <em>your</em> device and the GPS errors of both devices are small enough to trust. Bluetooth appears on the radar only when one of your Android phones is scanning and relays what it measured; a website cannot scan Bluetooth itself.</p></section>
+
+<section class="card stack mt-1" id="install"><h2>Install this website as an app (PWA)</h2>
+<p>On <strong>Android</strong> with Chrome: open the website over <strong>HTTPS</strong> (your Render address), sign in, tap the menu (&#8942;) &rarr; <em>Install app</em> (or <em>Add to Home screen</em>). Or use the <em>Install app</em> button at the top of the page when it appears. The app then opens full-screen like any other app.</p>
+<div class="install-box"><button class="btn btn-primary" id="install-btn" type="button" hidden>Install this app</button><span id="install-status" class="muted"></span></div>
+<h3>What the installed app can and cannot do</h3>
+<ul>
+<li><strong>Can:</strong> open without a browser bar, start with no internet (showing saved information, clearly marked), show <strong>notifications</strong> (ring result, "phone went offline") even when the app is closed, give you the Find / Location / Lost Mode controls from any phone.</li>
+<li><strong>Cannot (browser limits):</strong> scan or advertise Bluetooth for finding a phone, ring or track <em>the phone it is installed on</em> when that is the lost phone, or run in the background to send its location. Those need the <strong>Android app</strong>.</li>
+<li>Notifications can be delayed or blocked by battery saver, "Do not disturb", or Chrome/Android notification settings. The server can only confirm the push service <em>accepted</em> a message, not that you saw it.</li>
+<li>iPhone/iPad: install works through Safari &rarr; Share &rarr; Add to Home Screen; notifications need iOS 16.4+ and an installed app. Not tested.</li>
+</ul></section>
+
+<section class="card stack mt-1" id="offline"><h2>What works offline and what needs internet</h2>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Needs internet?</th><th>Where</th></tr></thead><tbody>
+<tr><td>Bluetooth finding of a phone nearby (proximity ring, beeps)</td><td><strong>No</strong> - if the finder phone already downloaded the keys once, and the lost phone is findable with Bluetooth on</td><td>Android app</td></tr>
+<tr><td>Opening this website/app and seeing saved information</td><td><strong>No</strong> (shows the last saved copy, marked as saved)</td><td>PWA</td></tr>
+<tr><td>Live location, last known location</td><td>Yes - the <em>lost phone</em> and <em>you</em> both need internet (to upload / to view)</td><td>Android app + website</td></tr>
+<tr><td>Ring / vibrate / stop</td><td>Yes</td><td>Website or app</td></tr>
+<tr><td>Lost Mode</td><td>Yes</td><td>Website or app</td></tr>
+<tr><td>Ringing over Bluetooth with no internet</td><td colspan="2">Not available in this version</td></tr>
+</tbody></table></div></section>
+
+<section class="card stack mt-1" id="troubleshooting"><h2>Troubleshooting</h2>
+<h3>The phone shows Offline</h3><p>It has not contacted the server for over a minute. Check mobile data/Wi-Fi, that the app was not force-stopped, and battery optimisation. Open the app's Diagnostics.</p>
+<h3>Ring stays on "Queued"</h3><p>The phone has not fetched the command (offline, app stopped). It expires after about two minutes and nothing happened on the phone.</p>
+<h3>The first request is very slow</h3><p>Free hosting can put the server to sleep. The first request afterwards may take about a minute.</p>
+<h3>No location, or location is rough</h3><p>The phone needs location permission (precise), Location switched on, and a sky view for GPS. Indoors it may only have a network position with an accuracy of tens or hundreds of metres - the accuracy circle on the map shows this.</p>
+<h3>Bluetooth finder finds nothing</h3><p>Both phones need Bluetooth on; the lost phone must be set to findable; stay within range (often 5-30 m, less through walls); on Android 11 and older, Location must also be switched on.</p>
+<h3>"Install app" does not appear</h3><p>The site must be opened over HTTPS (not http:// or a plain IP address), in Chrome, and not already installed. Reload once so the service worker can start.</p></section>
+
+<section class="card stack mt-1" id="limits"><h2>Known limitations</h2>
+<ul><li>GPS cannot send a location without a communication channel (internet).</li><li>Bluetooth signal strength is not an exact distance or direction.</li><li>Android controls background behaviour; some manufacturers stop apps aggressively.</li><li>A phone that is off or out of battery cannot respond.</li><li>Remote commands need the phone's app to be running and online; push-based wake-up (Firebase) is not implemented.</li><li>No AirTag-level precision.</li></ul></section>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/pages/help.js"></script>
+</body>
+</html>

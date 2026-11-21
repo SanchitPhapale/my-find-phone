@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="security">
+<div id="shell"></div>
+<main id="main" class="container">
+<div class="page-head"><div><h1>Security</h1><p class="muted">Where you are signed in, and how this system protects your phones.</p></div></div>
+<h2>Active sessions</h2>
+<div id="sessions"><div class="loading">Loading...</div></div>
+<div class="grid cols-2 mt-15">
+  <article class="card"><h3>How commands are protected</h3><ul><li>Every command needs your signed-in account; knowing a phone number is never enough.</li><li>The server checks that the phone belongs to you before accepting a command.</li><li>Commands expire after a short time and can be used only once.</li><li>Phones authenticate with their own secret, which you can revoke by removing the phone.</li></ul></article>
+  <article class="card"><h3>Good habits</h3><ul><li>Use a long, unique password.</li><li>Remove phones you no longer own on the Devices page.</li><li>If you think your password leaked, change it in Settings - this signs out every session.</li><li>This project has not been independently security-audited.</li></ul></article>
+</div>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/pages/security.js"></script>
+</body>
+</html>

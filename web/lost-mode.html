@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost Mode - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="lost-mode">
+<div id="shell"></div>
+<main id="main" class="container">
+<div class="page-head"><div><h1>Lost Mode</h1><p class="muted">Mark a phone as lost and show your contact details on it.</p></div><div id="device-slot"></div></div>
+<section class="card"><div id="panel"><div class="loading">Loading...</div></div></section>
+<p class="note mt-1">Lost Mode is stored on the server and picked up by the phone the next time it connects. It cannot reach a phone that is off or has no internet.</p>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/pages/lost-mode.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings - My Find Phone</title>
+<meta name="description" content="My Find Phone: find your own lost Android phone online, or by Bluetooth signal strength when there is no internet.">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find Phone">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="settings">
+<div id="shell"></div>
+<main id="main" class="container">
+<div class="page-head"><div><h1>Settings</h1><p class="muted">Signed in as <span id="pf-username" class="mono"></span></p></div></div>
+<div class="grid cols-2">
+  <form id="profile-form" class="card" novalidate><h2>Profile</h2><div class="field"><label for="pf-name">Name</label><input id="pf-name" maxlength="60" required></div><button class="btn btn-primary" type="submit">Save name</button></form>
+  <form id="prefs-form" class="card" novalidate><h2>Finder and privacy</h2>
+    <div class="check field"><input id="st-beep" type="checkbox"><label for="st-beep">Beep when getting closer</label></div>
+    <div class="check field"><input id="st-vibrate" type="checkbox"><label for="st-vibrate">Vibrate when getting closer</label></div>
+    <div class="field"><label for="st-volume">Default beep volume</label><input id="st-volume" type="range" min="0" max="1" step="0.05"></div>
+    <div class="check field"><input id="st-history" type="checkbox"><label for="st-history">Keep location history (90 days)</label></div>
+    <button class="btn btn-primary" type="submit">Save preferences</button></form>
+  <section class="card stack" id="notify-card" aria-labelledby="notify-h">
+    <h2 id="notify-h">Notifications and app install</h2>
+    <p id="push-status" class="note" aria-live="polite">Checking...</p>
+    <div class="row"><button class="btn btn-primary" id="push-enable" type="button">Turn on notifications on this device</button><button class="btn" id="push-test" type="button">Send test</button><button class="btn" id="push-disable" type="button">Turn off here</button></div>
+    <div class="check field"><input id="nt-commands" type="checkbox"><label for="nt-commands">Tell me when a Ring finishes, fails or is not received</label></div>
+    <div class="check field"><input id="nt-offline" type="checkbox"><label for="nt-offline">Tell me when a phone stops contacting the server</label></div>
+    <button class="btn" id="nt-save" type="button">Save notification choices</button>
+    <hr class="sep">
+    <p id="install-status" class="muted"></p>
+    <button class="btn" id="install-btn" type="button" hidden>Install this app</button>
+  </section>
+  <form id="password-form" class="card" novalidate><h2>Change password</h2>
+    <div class="field"><label for="cp">Current password</label><input id="cp" name="currentPassword" type="password" autocomplete="current-password" required></div>
+    <div class="field"><label for="np">New password</label><input id="np" name="newPassword" type="password" autocomplete="new-password" minlength="10" required><div class="hint">At least 10 characters. You will be signed out everywhere.</div></div>
+    <div class="field"><label for="nc">Repeat new password</label><input id="nc" name="confirm" type="password" autocomplete="new-password" required></div>
+    <button class="btn btn-primary" type="submit">Change password</button></form>
+  <section class="card"><h2>Delete account</h2><p class="muted">Permanently removes your account, phones, locations and activity.</p>
+    <div class="field"><label for="delete-password">Password</label><input id="delete-password" type="password" autocomplete="current-password"></div>
+    <button class="btn btn-danger" id="delete-btn" type="button">Delete my account</button></section>
+</div>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/pages/settings.js"></script>
+</body>
+</html>
